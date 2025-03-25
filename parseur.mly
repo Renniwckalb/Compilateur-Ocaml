@@ -1,15 +1,13 @@
-%token NUMBER PLUS MINUS TIMES GPAREN DPAREN EOL PONTO
+%token NUMBER PLUS MINUS TIMES DIVISION GPAREN DPAREN EOL PONTO
 %left PLUS MINUS
 %left TIMES
 %nonassoc UMINUS
-%type <unit> main expression commande
+%type <unit> main commande
 
 %start main
 %%
 main:
-    expression EOL
-        {}  
-    | commande EOL
+    commande EOL
         {}
 ;
 expression:
@@ -18,6 +16,8 @@ expression:
     | expression MINUS expression
         {}
     | expression TIMES expression
+        {}
+    | expression DIVISION expression
         {}
     | GPAREN expression DPAREN
         {}

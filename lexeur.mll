@@ -8,6 +8,9 @@ rule token = parse
     { token lexbuf }
 | ['\n']
     { EOL }
+| ['0'-'9']+ '.' ['0'-'9']+ 
+| '.' ['0'-'9']+ 
+| ['0'-'9']+ '.' 
 | ['0'-'9']+
     { NUMBER }
 | '+'
@@ -16,6 +19,8 @@ rule token = parse
     { MINUS }
 | '*'
     { TIMES }
+| '/'
+    { DIVISION }
 | '('
     { GPAREN }
 | ')'
