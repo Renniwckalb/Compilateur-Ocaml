@@ -20,6 +20,8 @@ rule token = parse
     { GPAREN }
 | ')'
     { DPAREN }
+| ';'
+    { PONTO }
 | eof
     { raise Eof }
 | _
