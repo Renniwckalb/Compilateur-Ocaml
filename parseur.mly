@@ -13,24 +13,22 @@ main:
 ;
 commande:
     | expression EOL
-        { $1 }  
+        { $1 }
+    | expression PONTO
+        { $1 }
 
 ;
 expression:
     expression PLUS expression
-        { $1+$3 }
+        { $1 + $3 }
     | expression MINUS expression
-        { $1-$3 }
+        { $1 - $3 }
     | expression TIMES expression
-        { $1*$3 }
+        { $1 * $3 }
     | GPAREN expression DPAREN
         { $2 }
     | MINUS expression %prec UMINUS
-        { -$2 }
+        { - $2 }
     | NUMBER
         { $1 }
 ; 
-commande:
-    expression PONTO
-        {}
-;
