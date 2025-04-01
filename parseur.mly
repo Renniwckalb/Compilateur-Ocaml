@@ -25,6 +25,8 @@ expression:
         { $1 - $3 }
     | expression TIMES expression
         { $1 * $3 }
+    | expression DIVISION expression
+        { $1 / $3}
     | GPAREN expression DPAREN
         { $2 }
     | MINUS expression %prec UMINUS
