@@ -9,7 +9,8 @@ rule token = parse
 | ['\n']
     { EOL }
 | ['0'-'9']+
-    { NUMBER }
+    as lexem
+    { NUMBER(int_of_string lexem) }
 | '+'
     { PLUS }
 | '-'
