@@ -9,7 +9,9 @@ rule token = parse
 | ['\n']
     { EOL }
 | ['0'-'9']+
-    { NUMBER }
+    as var
+    { NUMBER(int_of_string var) }
+    
 | '+'
     { PLUS }
 | '-'
