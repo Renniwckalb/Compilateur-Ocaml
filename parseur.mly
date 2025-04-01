@@ -1,9 +1,9 @@
-%token <int> NUMBER 
-%token PLUS MINUS TIMES GPAREN DPAREN EOL PONTO
+%token <float> NUMBER 
+%token PLUS MINUS DIVISION TIMES GPAREN DPAREN EOL PONTO
 %left PLUS MINUS
-%left TIMES
+%left TIMES DIVISION
 %nonassoc UMINUS
-%type <int> main expression commande
+%type <float> main expression commande
 
 %start main
 %%
@@ -20,17 +20,17 @@ commande:
 ;
 expression:
     expression PLUS expression
-        { $1 + $3 }
+        { $1 +. $3 }
     | expression MINUS expression
-        { $1 - $3 }
+        { $1 -. $3 }
     | expression TIMES expression
-        { $1 * $3 }
+        { $1 *. $3 }
     | expression DIVISION expression
-        { $1 / $3 }
+        { $1 /. $3 }
     | GPAREN expression DPAREN
         { $2 }
     | MINUS expression %prec UMINUS
-        { - $2 }
+        { -. $2 }
     | NUMBER
         { $1 }
 ; 

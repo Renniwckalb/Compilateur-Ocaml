@@ -4,7 +4,7 @@ let _ =
         let lexbuf = Lexing.from_channel stdin in
         while true do 
             Parseur.main Lexeur.token lexbuf
-            |> Printf.printf "%i\n%!";
+            |> Printf.printf "%f\n%!";
         done
     with
         | Lexeur.Eof -> exit 0 
