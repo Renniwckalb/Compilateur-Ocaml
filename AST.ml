@@ -24,5 +24,19 @@ and print_expr form = let open Format in function
     | Num    n    -> fprintf form "@[<2>Num[%f]@]" n
 
 and print_binaire form s g d = Format.fprintf form "@[<2>%s%s@ %a%s@ %a%s@]" s "(" print_expr g " ," print_expr d " )"
- 
 ;; 
+
+
+let rec code form = let open Format in function
+    | Expr   e    ->  fprintf form "%a" code_expr e 
+
+and code_expr form = let open Format in function
+    | Plus  (g,d) -> code_binaire form "AddiNb\n" g d
+    | Moins (g,d) -> code_binaire form"SubiNb\n" g d
+    | Mult  (g,d) -> code_binaire form "MultNb\n" g d
+    | Div  (g,d) -> code_binaire form "DivNb\n" g d
+    | Neg    e    -> fprintf form "%aNegaNb\n" code_expr e
+    | Num    n    -> fprintf form "CsteNb %f\n" n
+
+and code_binaire form s g d = Format.fprintf form "%a%a%s" code_expr g code_expr d s
+;;

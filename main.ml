@@ -2,9 +2,10 @@
 let _ = 
     try
         let lexbuf = Lexing.from_channel stdin in
-        while true do 
-            Parseur.main Lexeur.token lexbuf 
-            |> Format.printf "%a\n%!" AST.print_commande ;
+        while true do
+            let ast = Parseur.main Lexeur.token lexbuf in 
+            Format.printf "%a%!" AST.code ast; 
+            Format.printf "%a\n%!" AST.print_commande ast
         done
     with
         | Lexeur.Eof -> exit 0 
