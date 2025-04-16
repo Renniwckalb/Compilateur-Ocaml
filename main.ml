@@ -1,4 +1,3 @@
-
 let _ =
     if Array.length Sys.argv < 3 then (
         try
