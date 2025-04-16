@@ -13,7 +13,7 @@ rule token = parse
 | ['0'-'9']+ '.' 
 | ['0'-'9']+
     as var
-    { NUMBER(int_of_string var) }
+    { NUMBER(float_of_string var) }
     
 | '+'
     { PLUS }

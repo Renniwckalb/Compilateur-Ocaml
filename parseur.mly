@@ -2,8 +2,8 @@
     open AST
 %}
 
-%token PLUS MINUS TIMES GPAREN DPAREN EOL PONTO
-%token <int> NUMBER
+%token PLUS MINUS TIMES DIVISION GPAREN DPAREN EOL PONTO
+%token <float> NUMBER
 %left PLUS MINUS
 %left TIMES
 %nonassoc UMINUS
@@ -23,6 +23,8 @@ expression:
         { Moins ($1,$3) }
     | expression TIMES expression
         { Mult ($1,$3) }
+    | expression DIVISION expression
+        { Div ($1,$3) }
     | GPAREN expression DPAREN
         { $2 }
     | MINUS expression %prec UMINUS
