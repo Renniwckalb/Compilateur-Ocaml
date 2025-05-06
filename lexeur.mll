@@ -31,3 +31,15 @@ rule token = parse
     { raise Eof }
 | _
     { raise TokenInconu }
+|"true"
+    { BOOLEAN True}
+|"false"
+    { BOOLEAN False }
+| "=="
+    { EGAL }
+| "<="
+    { INFEGAL }
+| "!"
+    { NON }
+| "<"
+    { INF }

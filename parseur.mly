@@ -1,4 +1,4 @@
-%token NUMBER PLUS MINUS TIMES DIVISION GPAREN DPAREN EOL PONTO
+%token EGAL INF INFEGAL NON BOOLEAN NUMBER PLUS MINUS TIMES DIVISION GPAREN DPAREN EOL PONTO
 %left PLUS MINUS
 %left TIMES
 %nonassoc UMINUS
@@ -24,6 +24,16 @@ expression:
     | MINUS expression %prec UMINUS
         {}
     | NUMBER
+        {}
+    | NON expression 
+        {}
+    | expression INF expression
+        {}
+    | expression EGAL expression
+        {}
+    |expression INFEGAL expression
+        {}
+    |BOOLEAN
         {}
 ; 
 commande:
