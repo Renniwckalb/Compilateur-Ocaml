@@ -4,6 +4,27 @@ Petit compilateur d'expressions arithmétiques écrit en OCaml avec `ocamllex` e
 
 Il lit des expressions comme `1+2;`, construit leur arbre de syntaxe abstraite (AST), puis affiche le code correspondant pour une machine à pile, suivi de l'AST.
 
+## Fonctionnement
+
+```text
+texte source ──> lexeur.mll ──> parseur.mly ──> AST.ml ──> code pour machine à pile
+               (ocamllex)      (ocamlyacc)               + affichage de l'AST
+```
+
+Par exemple, `(1+2)*-3.5;` donne :
+
+```text
+CsteNb 1.000000
+CsteNb 2.000000
+AddiNb
+CsteNb 3.500000
+NegaNb
+MultNb
+Exp(*( +( Num[1.000000] , Num[2.000000] ) , -' Num[3.500000] ))
+```
+
+Le compilateur produit uniquement le texte des instructions : il n'exécute pas le code généré. Pour obtenir le résultat d'un calcul, voir la branche `interpreter`.
+
 ## Prérequis
 
 - OCaml, avec `ocamlc`, `ocamllex` et `ocamlyacc`
@@ -11,12 +32,21 @@ Il lit des expressions comme `1+2;`, construit leur arbre de syntaxe abstraite (
 
 Sous Debian ou Ubuntu : `sudo apt install ocaml make`
 
+## Installation
+
+```sh
+git clone https://github.com/Renniwckalb/Compilateur-Ocaml.git
+cd Compilateur-Ocaml
+```
+
 ## Compilation
 
 ```sh
 make         # produit l'exécutable main
 make clean   # supprime les fichiers générés
 ```
+
+`ocamlyacc` signale 8 conflits shift/reduce. Ils viennent de la priorité de la division (voir [Limites connues](#limites-connues)) et n'empêchent pas la compilation.
 
 ## Utilisation
 
@@ -87,8 +117,8 @@ Tous les nombres sont des flottants. Les opérandes sont empilés avant l'opéra
 
 ## Limites connues
 
-- **Priorité de la division :** `/` n'a pas de priorité déclarée dans `parseur.mly`. `8/2+1` est donc lu comme `8/(2+1)`, et `8/2/2` comme `8/(2/2)`. En attendant une correction, il faut ajouter des parenthèses : `(8/2)+1`.
-- **Dernière ligne :** une expression qui n'est pas suivie d'un retour à la ligne est ignorée.
+- **Priorité de la division :** `/` n'a pas de priorité déclarée dans `parseur.mly`. `8/2+1` est donc lu comme `8/(2+1)`, `8/2/2` comme `8/(2/2)` et `8*2/2` comme `8*(2/2)`. En attendant une correction, il faut ajouter des parenthèses : `(8/2)+1`.
+- **Dernière ligne :** une expression qui n'est pas suivie d'un retour à la ligne est ignorée. C'est le cas de `1+3;` dans `test1`, d'où un seul résultat dans `test2`.
 
 ## Auteurs
 
