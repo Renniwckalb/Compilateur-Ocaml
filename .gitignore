@@ -1,0 +1,7 @@
+# Fichiers générés par make
+*.cmi
+*.cmo
+lexeur.ml
+parseur.ml
+parseur.mli
+/main
